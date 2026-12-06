@@ -454,9 +454,8 @@ html.has-sky .rail-orb { display: block; }
     background: linear-gradient(180deg, rgb(237 194 90 / .45), rgb(238 232 243 / .25) 30%, rgb(238 232 243 / .1));
   }
   /* Larger than the 7px ticks, and sitting a little above the point it marks, so the moon covers each tick
-     it reaches (including the first one at the start). The sun keeps its smaller size inside it. */
+     it reaches (including the first one at the start). The sun is the same size. */
   .rail-orb { top: calc(var(--p) * 100%); left: 50%; width: 20px; height: 20px; translate: -50% -60%; }
-  .orb-sun { inset: 3px; }
   .rail-mark {
     top: calc(var(--at) * 100%);
     left: -3px;
