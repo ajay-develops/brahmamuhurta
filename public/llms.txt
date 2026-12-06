@@ -1,0 +1,14 @@
+# Brahma Muhurta Calculator
+
+> A free web calculator that shows the exact Brahma Muhurta time for the visitor's location, using the next local sunrise, with a guide to what Brahma Muhurta means and how to wake up for it.
+
+Brahma Muhurta is the 48-minute period that begins 96 minutes (1 hour 36 minutes) before sunrise and ends 48 minutes before sunrise. Its clock time changes daily with the season and location. Example: with sunrise at 6:00 AM, Brahma Muhurta runs from 4:24 AM to 5:12 AM.
+
+## Pages
+
+- [Brahma Muhurta calculator and guide](https://brahmamuhurta.amplify.app/): calculator; meaning; when it is and how to calculate it; what happens during it; why it suits spiritual practice; how to wake up for it naturally (daily yoga, early dinner, early bed); FAQs.
+
+## Sources
+
+- Teachings: Sadhguru, as shared by Yogi Re! (https://yogire.com/), summarised in the site's own words.
+- Sunrise times: Sunrise-Sunset.org API (https://sunrise-sunset.org/).

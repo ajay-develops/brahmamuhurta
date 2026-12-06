@@ -1,11 +1,9 @@
 {
-  // Plain static site: no package.json, so there is nothing to install or build.
-  // The build only copies the files the page serves into public/, so README.md,
-  // .vscode/ and this file are not published.
+  // Astro static site: `astro build` writes plain HTML, CSS and JS to dist/.
   "name": "brahmamuhurta",
   "deploy": {
-    "install": "true",
-    "build": "rm -rf public && mkdir -p public && cp -R index.html script.js images public/",
-    "output_directory": "public"
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
   }
 }

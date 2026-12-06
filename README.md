@@ -1,16 +1,21 @@
-app link - https://ajay-develops.github.io/brahmamuhurta/
+# Brahma Muhurta Calculator
 
-# Want to create yourself the way you want, then you look for every opportunity that can help in that direction
+Live: https://brahmamuhurta.amplify.app/
 
-## Time is one of them
+Shows your next Brahma Muhurta (96 to 48 minutes before your local sunrise) from your device's location, with a guide to what it means, what happens at this hour and how to wake up for it naturally. Teachings are Sadhguru's, as shared by [Yogi Re!](https://yogire.com/), in the site's own words. Sunrise data by [Sunrise-Sunset.org](https://sunrise-sunset.org/).
 
-### What it means, what can happen? Here's what Sadhguru says about BrahmaMuhurtha
+## Develop
 
-![Brahmahurta intro introduction](images/1.jpeg)
-![brahmahurta time-period](images/2.jpeg)
-![what happens during brahmahurta](images/3.jpeg)
-![brahmahurta- the best time for spiritual progress](images/4.jpeg)
-![how to wake up at brahmahurta naturally](images/5.jpeg)
-![yogic practices](images/6.jpeg)
-![early dinner](images/7.jpeg)
-![early to bed](images/8.jpeg)
+Built with [Astro](https://astro.build/) as a static site.
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # writes the site to dist/
+```
+
+Page copy and FAQs live in `src/data/content.js`; the calculator is `src/scripts/calculator.js`.
+
+## Deploy
+
+Hosted on AWS Amplify. `amplify.jsonc` holds the build settings; every push to `main` deploys production.
