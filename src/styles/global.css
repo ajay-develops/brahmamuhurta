@@ -405,10 +405,11 @@ html.has-sky .rail-orb { display: block; }
   scale: .5;
 }
 .orb-moon {
-  /* A crescent: the inset shadow paints the lit edge of an otherwise empty disc. */
-  box-shadow: inset -3.5px -1.5px 0 0 #e9e6f4;
+  /* A crescent: the inset shadow paints the lit edge of an otherwise empty disc. It is lit on the left, with
+     its horns facing right, like the waning moon seen before dawn. */
+  box-shadow: inset 3.5px -1.5px 0 0 #e9e6f4;
   filter: drop-shadow(0 0 4px rgb(233 230 244 / .55));
-  rotate: -20deg;
+  rotate: -28deg;
 }
 /* On small screens the rail is a thin bar along the top: each mark is a tick, without its label. */
 .rail-mark {
