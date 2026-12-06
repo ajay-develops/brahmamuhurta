@@ -1,5 +1,6 @@
 ---
-import { getImage } from "astro:assets";
+import { getImage, Image } from "astro:assets";
+import heroImage from "../assets/hero.png";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Illustration from "../components/Illustration.astro";
 import { site, examples, tips, faqs } from "../data/content.js";
@@ -49,7 +50,17 @@ const jsonLd = [
   <main>
     <section class="hero" aria-labelledby="page-title">
       <div class="container hero-inner">
-        <Illustration name="figure" class="hero-figure" />
+        <Image
+          src={heroImage}
+          alt="Watercolour of a person meditating before dawn, with seven glowing chakra points along the spine and a crescent moon behind the head"
+          class="hero-figure"
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 768px) 340px, min(72vw, 300px)"
+          format="webp"
+          quality={80}
+          loading="eager"
+          fetchpriority="high"
+        />
         <div class="hero-copy">
           <h1 id="page-title">Brahma Muhurta time today</h1>
           <p class="label">Your next Brahma Muhurta</p>

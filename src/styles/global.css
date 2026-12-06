@@ -68,7 +68,7 @@ a:hover { color: #fff; }
 /* Hero + calculator */
 .hero { padding-block: 1.5rem 2.5rem; }
 .hero-inner { display: grid; gap: 1rem; align-items: center; justify-items: center; text-align: center; }
-.hero-figure { width: min(60vw, 220px); }
+.hero-figure { width: min(72vw, 300px); height: auto; filter: drop-shadow(0 0 2.5rem rgb(242 199 68 / .18)); }
 .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 1rem; }
 .label { color: var(--gold); font-size: clamp(1rem, 2.5vw, 1.25rem); margin: 0; letter-spacing: .03em; text-transform: uppercase; }
 .time { font-size: clamp(1.5rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.25; margin: .35rem 0; }
@@ -78,7 +78,7 @@ a:hover { color: #fff; }
 
 @media (min-width: 768px) {
   .hero { padding-block: 2.5rem 3.5rem; }
-  .hero-inner { grid-template-columns: 280px 1fr; justify-items: start; text-align: left; gap: 2.5rem; }
+  .hero-inner { grid-template-columns: 340px 1fr; justify-items: start; text-align: left; gap: 2.5rem; }
   .hero-figure { width: 100%; }
   .status { margin-left: 0; }
 }
