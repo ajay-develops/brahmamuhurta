@@ -59,13 +59,16 @@ const jsonLd = [
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="sky" aria-hidden="true"></div>
 
-  <!-- The day as the page tells it: Brahma Muhurta beside the hero, sunrise beside "When is it",
+  <!-- The day as the page tells it: Brahma Muhurta's start beside the hero and its end beside "What is it", sunrise beside "When is it",
        the evening habits beside their schedule, night at the FAQ. Decorative; the same facts are in the text.
        Times fill in once the calculator knows your sunrise. -->
   <div class="day-rail" aria-hidden="true">
     <span class="rail-orb"><span class="orb-sun"></span><span class="orb-moon"></span></span>
     <span class="rail-mark rail-mark-bm" data-anchor="#page-title" style="--at:0">
-      <span>Brahma Muhurta<small data-rail="window">96 to 48 min before sunrise</small></span>
+      <span>Brahma Muhurta begins<small data-rail="start">96 min before sunrise</small></span>
+    </span>
+    <span class="rail-mark rail-mark-bm" data-anchor="#what" style="--at:.1">
+      <span>Brahma Muhurta ends<small data-rail="end">48 min before sunrise</small></span>
     </span>
     <span class="rail-mark" data-anchor="#when" style="--at:.22">
       <span>Sunrise<small data-rail="sunrise"></small></span>

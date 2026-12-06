@@ -11,11 +11,11 @@ Developer: [Ajay Kumar](https://ajaydevelops.in). More from the developer: [navi
 The page follows one day in the order its content does. Brahma Muhurta and sunrise come first, the evening habits (dinner by 7 PM, bed by 9:30 PM) further down, and night at the end.
 
 - **Sky.** As you scroll, the background moves from first light through a rust sunrise and plum dusk to night. The colours stay deep enough that light text keeps at least 4.5:1 contrast everywhere.
-- **Day rail.** A line on the left marks Brahma Muhurta, sunrise, dinner, bed and night beside the sections they belong to. A marker moves along it as you scroll and reaches each mark as its section comes into view: a moon before dawn, a sun that rises, turns gold by midday and sets red by dinner, then the moon again by bedtime. Once the calculator knows your sunrise, the rail shows your own times. Below 1100 px wide it becomes a thin bar along the top of the screen.
+- **Day rail.** A line on the left marks the start and end of Brahma Muhurta, sunrise, dinner, bed and night beside the sections they belong to. A marker moves along it as you scroll and reaches each mark as its section comes into view: a moon before dawn, a sun that rises, turns gold by midday and sets red by dinner, then the moon again by bedtime. Once the calculator knows your sunrise, the rail shows your own times. Below 1100 px wide it becomes a thin bar along the top of the screen.
 - **Hero.** The watercolour figure with a slow 4-second breathing glow. On first load, the chakra points light up from base to crown. Your Brahma Muhurta time is set large beside it.
 - **Type.** Tiro Devanagari Sanskrit for headings and the time (with ब्राह्म मुहूर्त above the title); Mukta for body text. Both are downloaded from Google Fonts when the site is built and served from the site itself, with fallback fonts sized to match so text doesn't move when they load.
 - **Colour.** Refined from the watercolour backgrounds of the original infographics: night `#1e1b2e`, plum `#4a3358`, ember `#c5532f`, rust `#8e4426`, olive `#77722e`, gold `#edc25a`, and mist `#eee8f3` for text.
-- **Layout.** One reading column, centred on the page, with no cards. On phones the title and your time come first and the figure follows. The three habits are laid out as an evening schedule, and FAQ answers slide open and closed.
+- **Layout.** One centred column, shared by the header, hero, reading sections and footer, with no cards. On phones the title and your time come first and the figure follows. The three habits are laid out as an evening schedule, and FAQ answers slide open and closed.
 
 Motion uses [GSAP](https://gsap.com/) with ScrollTrigger and is an enhancement only:
 

@@ -87,10 +87,13 @@ function render(win) {
   dateEl.hidden = false;
   showStatus("");
   // Label the day rail with this location's times.
-  const railWindow = document.querySelector('[data-rail="window"]');
-  const railSunrise = document.querySelector('[data-rail="sunrise"]');
-  if (railWindow) railWindow.textContent = `${formatTime(win.start, win.tzid)} – ${formatTime(win.end, win.tzid)}`;
-  if (railSunrise) railSunrise.textContent = formatTime(win.sunrise, win.tzid);
+  const rail = (name, date) => {
+    const el = document.querySelector(`[data-rail="${name}"]`);
+    if (el) el.textContent = formatTime(date, win.tzid);
+  };
+  rail("start", win.start);
+  rail("end", win.end);
+  rail("sunrise", win.sunrise);
   document.dispatchEvent(new CustomEvent("muhurta:rendered"));
 }
 

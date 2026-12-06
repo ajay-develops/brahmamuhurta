@@ -101,6 +101,12 @@ a:hover { color: var(--mist); }
   margin-inline: auto;
 }
 
+/* The header, hero and footer share the reading column's 40rem width and centre line, so the page has one
+   left edge. (The day rail sits outside them.) */
+.site-header.wrap,
+.hero.wrap,
+.site-footer.wrap { width: min(100% - 2rem, 40rem); }
+
 /* ---------- Header ---------- */
 .site-header {
   display: flex;
@@ -175,7 +181,7 @@ a:hover { color: var(--mist); }
 .hero h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.125rem, 6vw, 3.75rem);
+  font-size: clamp(2.125rem, 6vw, 3rem);
   line-height: 1.08;
   letter-spacing: -.01em;
   margin: 0 0 1.75rem;
@@ -221,9 +227,9 @@ a:hover { color: var(--mist); }
 
 @media (min-width: 768px) {
   .hero {
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
     align-items: center;
-    gap: 3rem;
+    gap: 2rem;
     padding-block: 2.5rem 5rem;
   }
   .hero-art { width: 100%; }
@@ -405,6 +411,8 @@ html.has-sky .rail-orb { display: block; }
   scale: .5;
 }
 .orb-moon {
+  /* Filled with the sky's colour, so the ticks it passes are hidden behind the moon's dark side. */
+  background: var(--sky-top, #1e1b2e);
   /* A crescent: the inset shadow paints the lit edge of an otherwise empty disc. It is lit on the left, with
      its horns facing right, like the waning moon seen before dawn. */
   box-shadow: inset 3.5px -1.5px 0 0 #e9e6f4;
@@ -429,6 +437,13 @@ html.has-sky .rail-orb { display: block; }
     margin-left: max(11rem, calc((100vw - 60rem) / 2));
     margin-right: auto;
   }
+  /* Centred on the same line as the reading column inside the wider .wrap above. */
+  .site-header.wrap,
+  .hero.wrap,
+  .site-footer.wrap {
+    width: min(40rem, 100vw - 13rem);
+    margin-left: calc(max(11rem, (100vw - 60rem) / 2) + (min(60rem, 100vw - 13rem) - min(40rem, 100vw - 13rem)) / 2);
+  }
   .day-rail {
     left: 2.25rem;
     right: auto;
@@ -438,7 +453,10 @@ html.has-sky .rail-orb { display: block; }
     height: auto;
     background: linear-gradient(180deg, rgb(237 194 90 / .45), rgb(238 232 243 / .25) 30%, rgb(238 232 243 / .1));
   }
-  .rail-orb { top: calc(var(--p) * 100%); left: 50%; width: 14px; height: 14px; translate: -50% -50%; }
+  /* Larger than the 7px ticks, and sitting a little above the point it marks, so the moon covers each tick
+     it reaches (including the first one at the start). The sun keeps its smaller size inside it. */
+  .rail-orb { top: calc(var(--p) * 100%); left: 50%; width: 20px; height: 20px; translate: -50% -60%; }
+  .orb-sun { inset: 3px; }
   .rail-mark {
     top: calc(var(--at) * 100%);
     left: -3px;
@@ -455,7 +473,7 @@ html.has-sky .rail-orb { display: block; }
     position: absolute;
     left: 1.1rem;
     top: 0;
-    width: 7.5rem;
+    width: 10rem;
     translate: 0 -50%;
   }
   .rail-mark small { display: block; font-size: inherit; color: var(--mist-soft); }
