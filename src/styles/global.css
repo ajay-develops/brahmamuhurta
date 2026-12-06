@@ -111,13 +111,19 @@ a:hover { color: var(--mist); }
   color: var(--mist);
   text-decoration: none;
 }
-.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 .25rem; }
 .site-header nav a {
   color: var(--mist-soft);
   text-decoration: none;
   font-size: .9375rem;
-  padding-block: .5rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  justify-content: center;
 }
+.site-header nav { margin-inline: -.5rem; }
+.site-header nav a { padding-inline: .5rem; }
 .site-header nav a:hover { color: var(--gold); }
 
 /* ---------- Hero ---------- */
@@ -336,6 +342,15 @@ summary:hover h3 { color: var(--gold); }
   font-size: .9375rem;
   padding-block: 2rem 3rem;
   border-top: 1px solid var(--hairline);
+}
+/* The dawn glow peaks right behind the footer at the end of the scroll. A soft full-width shade keeps the
+   gold links and text above 4.5:1 there while the glow still shows above it. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vw;
+  background: linear-gradient(rgb(22 20 31 / 0), rgb(22 20 31 / .4) 1.5rem);
 }
 .site-footer p { margin: 0 0 .5rem; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
