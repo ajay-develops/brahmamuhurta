@@ -240,6 +240,9 @@ a:hover { color: var(--mist); }
   padding-block: 3rem;
   border-top: 1px solid var(--hairline);
 }
+/* Header links jump to these headings. Keep the same 3rem of space above a heading that its section
+   already has, so a jump lands at the start of the section instead of flush with the top of the screen. */
+.chapter [id] { scroll-margin-top: 3rem; }
 .chapter h2 {
   font-family: var(--serif);
   font-weight: 400;
@@ -443,6 +446,10 @@ html.has-sky .rail-orb { display: block; }
     translate: 0 -50%;
   }
   .rail-mark small { display: block; font-size: inherit; color: var(--mist-soft); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {
