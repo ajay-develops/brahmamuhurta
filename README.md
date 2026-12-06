@@ -38,7 +38,7 @@ npm run build    # writes the site to dist/
 | `src/data/content.js` | Page copy, the evening schedule and the FAQs (shared with the JSON-LD) |
 | `src/pages/index.astro` | Page markup, structured data and the day rail |
 | `src/styles/global.css` | Colour tokens, type, layout and the static sky fallback |
-| `src/scripts/calculator.js` | Location, the Sunrise-Sunset.org v2 API, the on-device cache, errors and retry |
+| `src/scripts/calculator.js` | Location, the Sunrise-Sunset.org v2 API, the on-device cache, the hero timeline and countdown, the calendar file, errors and retry |
 | `src/scripts/motion.js` | GSAP motion: sky, rail, breathing hero, time reveal, FAQ |
 
 ## Deploy
