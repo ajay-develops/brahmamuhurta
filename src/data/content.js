@@ -80,7 +80,7 @@ export const faqs = [
   {
     question: "Does this calculator store my location?",
     answer:
-      "No account is needed and the site keeps no record of your location. Your coordinates go only to Sunrise-Sunset.org to look up sunrise, and the result is remembered on your own device until that Brahma Muhurta ends.",
+      "No account is needed and the site keeps no record of your location. Your coordinates go only to Sunrise-Sunset.org to look up sunrise. Your approximate location (to about 1 km) and the result are kept on your own device until that Brahma Muhurta ends.",
   },
   {
     question: "What if the sun doesn't rise where I am?",

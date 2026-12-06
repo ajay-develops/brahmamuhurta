@@ -12,7 +12,7 @@ const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, format
 const heroOptions = {
   src: heroImage,
   widths: [320, 480, 640, 960],
-  sizes: "(min-width: 768px) 22rem, min(64vw, 280px)",
+  sizes: "(min-width: 768px) 22rem, min(58vw, 280px)",
   format: "webp",
   quality: 80,
 } as const;
@@ -121,7 +121,7 @@ const jsonLd = [
         <h2 id="what">What is Brahma Muhurta?</h2>
         <p class="lead">
           <strong>Brahma Muhurta means "the time of the creator".</strong> It is a 48-minute period shortly before sunrise that yogic tradition
-          treats as the most valuable hour of the day.
+          treats as the most valuable time of the day.
         </p>
         <p>
           Sadhguru describes it as the time when you can create yourself. In the early morning you can, in a sense, take the creator's place,
@@ -192,7 +192,8 @@ const jsonLd = [
         </p>
         <p>
           Sadhguru says that once your body's rhythm settles into the rhythm of the planet, you will find yourself waking on your own every
-          morning, somewhere between about 3:20 and 3:40. Three habits help you get there:
+          morning, somewhere between about 3:20 and 3:40. That is a general guide: your own Brahma Muhurta, counted back from
+          your sunrise, is the time shown at the top of this page. Three habits help you get there:
         </p>
         <ol class="schedule">
           {tips.map((tip) => (

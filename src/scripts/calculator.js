@@ -146,11 +146,14 @@ function locate() {
     (error) => {
       showRule();
       // A refusal (code 1) may be permanent: the browser then refuses again without asking, so point to
-      // the setting that changes it. Other failures (no signal, timeout) are worth simply trying again.
+      // the setting that changes it. A timeout (code 3) usually means the permission prompt is still
+      // unanswered, so the visitor's location may well be on. Other failures (no signal) are worth retrying.
+      const messages = {
+        1: "To see the exact time for where you are, allow location for this site in your browser's settings, then choose Use my location.",
+        3: "Still waiting for your location. If your browser is asking, allow it, or choose Use my location to try again.",
+      };
       showStatus(
-        error && error.code === 1
-          ? "Brahma Muhurta depends on your sunrise. To see the exact time for where you are, allow location for this site in your browser's settings, then choose Use my location."
-          : "Couldn't find your location. Check that location is turned on, then try again.",
+        messages[error && error.code] || "Couldn't find your location. Check that location is turned on, then try again.",
         true,
       );
       retryBtn.hidden = false;
