@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=block">
+<style>
+  html, body { margin: 0; }
+  .card {
+    width: 1200px; height: 630px; box-sizing: border-box; position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 56px; padding: 0 88px 0 64px;
+    background:
+      radial-gradient(ellipse 70% 60% at 22% 105%, rgba(197,83,47,.45), transparent 70%),
+      linear-gradient(180deg, #1e1b2e 0%, #2e2140 45%, #4a2e44 100%);
+    color: #eee8f3; font-family: Mukta, Arial, sans-serif;
+  }
+  .art { position: relative; width: 400px; flex: none; }
+  .art img { display: block; width: 100%; height: auto; position: relative; }
+  .aura { position: absolute; inset: 4% -6% 10%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(237,194,90,.32), rgba(197,83,47,.14) 55%, transparent); filter: blur(22px); }
+  .copy { flex: 1; min-width: 0; }
+  .deva { margin: 0; font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 40px; line-height: 1.2; color: #edc25a; }
+  h1 { margin: 0; font-family: 'Tiro Devanagari Sanskrit', serif; font-weight: 400; font-size: 92px; line-height: 1.05; letter-spacing: -.01em; }
+  .sub { margin: 18px 0 0; font-size: 29px; line-height: 1.35; color: #d9d1e2; }
+  .window { --a: 17.04%; --b: 52.59%; --c: 88.15%; position: relative; height: 104px; margin-top: 40px; }
+  .window > * { position: absolute; }
+  .span { top: 0; text-align: center; font-size: 21px; white-space: nowrap; }
+  .span-bm { left: var(--a); width: calc(var(--b) - var(--a)); color: #edc25a; }
+  .span-gap { left: var(--b); width: calc(var(--c) - var(--b)); color: #d9d1e2; }
+  .track { top: 40px; left: 0; right: 0; height: 12px; border-radius: 6px; background: rgba(238,232,243,.14); }
+  .bm { top: 37px; left: var(--a); width: calc(var(--b) - var(--a)); height: 18px; border-radius: 9px; background: #edc25a; }
+  .gap { top: 40px; left: var(--b); width: calc(var(--c) - var(--b)); height: 12px; background: linear-gradient(90deg, rgba(237,194,90,.25), #c5532f); }
+  .sun { top: 30px; left: var(--c); width: 32px; height: 32px; translate: -50% 0; border-radius: 50%; background: #f08a3c; box-shadow: 0 0 20px 6px rgba(240,138,60,.5); }
+  .at { top: 70px; translate: -50% 0; font-size: 22px; font-weight: 500; white-space: nowrap; }
+  .at-a { left: var(--a); } .at-b { left: var(--b); } .at-c { right: 0; translate: none; }
+  .url { margin: 34px 0 0; font-size: 22px; color: #d9d1e2; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="art"><span class="aura"></span><img src="../src/assets/hero.png" alt=""></div>
+  <div class="copy">
+    <p class="deva" lang="sa">ब्राह्म मुहूर्त</p>
+    <h1>Brahma Muhurta</h1>
+    <p class="sub">Your exact time today, worked out from your own sunrise.</p>
+    <div class="window">
+      <span class="span span-bm">Brahma Muhurta</span>
+      <span class="span span-gap">48 min to sunrise</span>
+      <span class="track"></span><span class="bm"></span><span class="gap"></span><span class="sun"></span>
+      <span class="at at-a">96 min before</span>
+      <span class="at at-b">48 min before</span>
+      <span class="at at-c">Sunrise</span>
+    </div>
+    <p class="url">brahmamuhurta.ajaydevelops.in</p>
+  </div>
+</div>
+</body>
+</html>

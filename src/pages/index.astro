@@ -3,9 +3,10 @@ import { getImage, Image } from "astro:assets";
 import heroImage from "../assets/hero.png";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, examples, tips, faqs } from "../data/content.js";
-import ogSource from "../assets/og.svg";
+import ogSource from "../assets/og.png";
 
-const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, format: "png" });
+// The share card (1200×630). JPEG keeps it small; social sites accept it everywhere.
+const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, format: "jpg", quality: 85 });
 // The hero image is the largest thing on the first screen. Its preload sits at the top of <head>, so the
 // browser starts it before reading the stylesheet and fonts. These options must match the <Image> below exactly,
 // or the browser downloads two different files.

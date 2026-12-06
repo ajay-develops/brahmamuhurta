@@ -40,6 +40,7 @@ npm run build    # writes the site to dist/
 | `src/styles/global.css` | Colour tokens, type, layout and the static sky fallback |
 | `src/scripts/calculator.js` | Location, the Sunrise-Sunset.org v2 API, the on-device cache, the hero timeline and countdown, the calendar file, errors and retry |
 | `src/scripts/motion.js` | GSAP motion: sky, rail, breathing hero, time reveal, FAQ |
+| `design/og.html` | Layout of the share card. Open it in a browser at 1200×630, screenshot the card to `src/assets/og.png`; the build saves it as a JPEG for `og:image` |
 
 ## Deploy
 
