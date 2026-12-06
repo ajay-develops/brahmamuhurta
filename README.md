@@ -4,6 +4,23 @@ Live: https://brahmamuhurta.amplify.app/
 
 Shows your next Brahma Muhurta (96 to 48 minutes before your local sunrise) from your device's location, with a guide to what it means, what happens at this hour and how to wake up for it naturally. Teachings are Sadhguru's, as shared by [Yogi Re!](https://yogire.com/), in the site's own words. Sunrise data by [Sunrise-Sunset.org](https://sunrise-sunset.org/).
 
+## Design
+
+The page follows one day in the order its content does. Brahma Muhurta and sunrise come first, the evening habits (dinner by 7 PM, bed by 9:30 PM) further down, and night at the end.
+
+- **Sky.** As you scroll, the background moves from first light through a rust sunrise and plum dusk to night. The colours stay deep enough that light text keeps at least 4.5:1 contrast everywhere.
+- **Day rail.** A line on the left marks Brahma Muhurta, sunrise, dinner, bed and night beside the sections they belong to. A small sun moves along it as you scroll and reaches each mark as its section comes into view. Once the calculator knows your sunrise, the rail shows your own times. Below 1100 px wide it becomes a thin bar along the top of the screen.
+- **Hero.** The watercolour figure with a slow 4-second breathing glow. On first load, the chakra points light up from base to crown. Your Brahma Muhurta time is set large beside it.
+- **Type.** Tiro Devanagari Sanskrit for headings and the time (with ब्राह्म मुहूर्त above the title); Mukta for body text. Both come from Google Fonts.
+- **Colour.** Refined from the watercolour backgrounds of the original infographics: night `#1e1b2e`, plum `#4a3358`, ember `#c5532f`, rust `#8e4426`, olive `#77722e`, gold `#edc25a`, and mist `#eee8f3` for text.
+- **Layout.** One left-aligned reading column with no cards. The three habits are laid out as an evening schedule, and FAQ answers slide open and closed.
+
+Motion uses [GSAP](https://gsap.com/) with ScrollTrigger and is an enhancement only:
+
+- It loads after the page has finished loading (about 45 KB gzipped).
+- It never loads for visitors who have turned on reduced motion.
+- No content is hidden by CSS. Without the script, the page shows a static first-light-to-night colour wash, and every word is still there for readers, search engines and AI crawlers.
+
 ## Develop
 
 Built with [Astro](https://astro.build/) as a static site.
@@ -14,8 +31,21 @@ npm run dev      # local dev server
 npm run build    # writes the site to dist/
 ```
 
-Page copy and FAQs live in `src/data/content.js`; the calculator is `src/scripts/calculator.js`.
+| File | What it holds |
+| --- | --- |
+| `src/data/content.js` | Page copy, the evening schedule and the FAQs (shared with the JSON-LD) |
+| `src/pages/index.astro` | Page markup, structured data and the day rail |
+| `src/styles/global.css` | Colour tokens, type, layout and the static sky fallback |
+| `src/scripts/calculator.js` | Location, the Sunrise-Sunset.org v2 API, the on-device cache, errors and retry |
+| `src/scripts/motion.js` | GSAP motion: sky, rail, breathing hero, time reveal, FAQ |
 
 ## Deploy
 
-Hosted on AWS Amplify. `amplify.jsonc` holds the build settings; every push to `main` deploys production.
+Hosted on AWS Amplify. `amplify.jsonc` holds the build settings.
+
+- Every push to `main` deploys production.
+- To check a change first, deploy the working copy to the preview environment:
+
+```bash
+aws amplifygen3 deploy -e preview
+```
