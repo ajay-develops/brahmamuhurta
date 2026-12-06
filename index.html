@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -12,6 +13,15 @@
 
 
   <title>BrahmaMuhurtha</title>
+  <style>
+    .bm-card { max-width: 1000px; }
+    .bm-hero { width: 100%; object-fit: cover; }
+    .bm-time { font-family: 'averia-sans', sans-serif; color: white; font-size: clamp(1.35rem, 4vw, 2.25rem); }
+    .bm-subtitle { color: orangered; background-color: black; width: 100%; padding: 10px 0; text-align: center; margin: 0; font-size: clamp(1.1rem, 3vw, 1.75rem); }
+    .bm-info img { width: 100%; height: auto; border-radius: .375rem; }
+    /* Tablet and up: keep the time above the fold */
+    @media (min-width: 768px) { .bm-hero { max-height: 45vh; } }
+  </style>
 </head>
 
 <body>
@@ -21,36 +31,33 @@
     </div>
   </nav>
 
-  <div class="m-1">
+  <div class="p-1 p-md-3">
 
-    <div style="max-width: 1000px;" class="card justify-content-center mx-auto">
-      <img style="max-width: 100%" src="images/0.jpg" class="card-img-top" alt="...">
-      <h3 style="color: orangered;background-color:black;width: 100%;padding:10px 0;text-align: center;margin: 0;">Next BrahmaMahurata is</h3>
-      <h1 id='muhurat-display' style="font-family: 'averia-sans', sans-serif; color: white;" class="mx-6 text-center bg-dark card-header">Calculating the time...</h1>
+    <div class="card bm-card mx-auto">
+      <img src="images/0.jpg" class="card-img-top bm-hero" alt="Silhouette meditating at sunrise">
+      <h3 class="bm-subtitle">Next BrahmaMahurata is</h3>
+      <h1 id='muhurat-display' class="bm-time text-center bg-dark card-header px-3">Calculating the time...</h1>
       <small class="text-center text-light bg-dark pb-2">Sunrise data by <a href="https://sunrise-sunset.org/" target="_blank" rel="noopener" class="link-light">Sunrise-Sunset.org</a></small>
-      <small id="error" style="display: none;" class="text-danger bg-light">BrahmaMuhurtha timings vary with location.
+      <small id="error" style="display: none;" class="text-danger bg-light px-3 py-2 text-center">BrahmaMuhurtha timings vary with location.
         Allow Location access to see BrahmaMuhurtha timings for your current location</small>
       <div class="card-body">
 
-        <div class="d-flex justify-content-between">
-
-          <a href="https://www.google.com/search?q=brahmahurta+benefits" class="mx-2 btn btn-outline-primary">See
-            Benefits</a>
-          <a href="https://consciousplanet.org/" class="mx-2 btn btn-outline-success">Save Soil</a>
-
+        <div class="d-flex flex-wrap justify-content-center gap-2 gap-sm-3">
+          <a href="https://www.google.com/search?q=brahmahurta+benefits" class="btn btn-outline-primary flex-fill flex-sm-grow-0">See Benefits</a>
+          <a href="https://consciousplanet.org/" class="btn btn-outline-success flex-fill flex-sm-grow-0">Save Soil</a>
         </div>
         <div class="d-flex justify-content-center flex-wrap mt-5">
           <h2 class="card-title d-flex justify-content-center flex-wrap text-center" style="font-family: 'averia-sans', sans-serif;">What it means?<br /> What can happen?<br /> </h2>
         </div>
-        <div class=" d-flex justify-content-center flex-wrap">
-          <img style='width: 100%;' alt="brahmahurta intro" src="images/1.jpeg">
-          <img style='width: 100%;' alt="brahmahurta time-period" src="images/2.jpeg">
-          <img style='width: 100%;' alt="what happens during brahmahurta" src="images/3.jpeg">
-          <img style='width: 100%;' alt="brahmahurta- the best time for spiritual progress" src="images/4.jpeg">
-          <img style='width: 100%;' alt="how to wake up at brahmahurta naturally" src="images/5.jpeg">
-          <img style='width: 100%;' alt="yogic practices" src="images/6.jpeg">
-          <img style='width: 100%;' alt="early dinner" src="images/7.jpeg">
-          <img style='width: 100%;' alt="early to bed" src="images/8.jpeg">
+        <div class="row g-3 bm-info">
+          <div class="col-12 col-md-6"><img loading="lazy" alt="brahmahurta intro" src="images/1.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="brahmahurta time-period" src="images/2.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="what happens during brahmahurta" src="images/3.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="brahmahurta- the best time for spiritual progress" src="images/4.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="how to wake up at brahmahurta naturally" src="images/5.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="yogic practices" src="images/6.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="early dinner" src="images/7.jpeg"></div>
+          <div class="col-12 col-md-6"><img loading="lazy" alt="early to bed" src="images/8.jpeg"></div>
         </div>
       </div>
     </div>
