@@ -21,7 +21,7 @@ const jsonLd = [
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     dateModified: site.updated,
-    creator: { "@type": "Person", name: "ajay-develops", url: site.links.developer },
+    creator: { "@type": "Person", name: "Ajay Kumar", url: site.links.developer },
   },
   {
     "@context": "https://schema.org",
@@ -42,7 +42,7 @@ const jsonLd = [
        the evening habits beside their schedule, night at the FAQ. Decorative; the same facts are in the text.
        Times fill in once the calculator knows your sunrise. -->
   <div class="day-rail" aria-hidden="true">
-    <span class="rail-sun"></span>
+    <span class="rail-orb"><span class="orb-sun"></span><span class="orb-moon"></span></span>
     <span class="rail-mark rail-mark-bm" data-anchor="#page-title" style="--at:0">
       <span>Brahma Muhurta<small data-rail="window">96 to 48 min before sunrise</small></span>
     </span>
@@ -214,8 +214,8 @@ const jsonLd = [
     <ul class="footer-links">
       <li>Sunrise data by <a href="https://sunrise-sunset.org/" rel="noopener">Sunrise-Sunset.org</a></li>
       <li><a href={site.repo} rel="noopener">Source code on GitHub</a></li>
-      <li>Developer: <a href={site.links.developer} rel="noopener">ajaydevelops.in</a></li>
-      <li><a href={site.links.moreFromDeveloper} rel="noopener">More from the developer</a></li>
+      <li>Developer: <a href={site.links.developer} rel="noopener">Ajay Kumar</a></li>
+      <li>More from the developer: <a href={site.links.moreFromDeveloper} rel="noopener">navior.tech</a></li>
       <li>Last updated <time datetime={site.updated}>{updatedLabel}</time></li>
     </ul>
   </footer>

@@ -350,7 +350,7 @@ summary:hover h3 { color: var(--gold); }
 /* ---------- Day rail ----------
    Brahma Muhurta at the top, night at the bottom. Each mark sits beside the section it belongs to:
    motion.js sets --at on each mark from where that section falls in the page, and --p (0 to 1) from the
-   scroll position, so the sun reaches a mark as its section comes into view. The --at values in the
+   scroll position, so the sun or moon reaches a mark as its section comes into view. The --at values in the
    markup are approximate defaults for when motion.js does not run. */
 .day-rail {
   --p: 0;
@@ -363,19 +363,37 @@ summary:hover h3 { color: var(--gold); }
   background: rgb(238 232 243 / .12);
   pointer-events: none;
 }
-.rail-sun {
+/* The marker shows the time of day it is passing: a crescent moon before dawn, the sun rising toward
+   sunrise, bright through the day, low and red at dinner, and the moon again by bedtime. motion.js scrubs
+   the two layers with scroll; these starting values are the pre-dawn moon. */
+.rail-orb {
   position: absolute;
-  top: 50%;
+  top: -2px;
   left: calc(var(--p) * 100%);
-  width: 9px;
-  height: 9px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px 3px rgb(237 194 90 / .55);
+  width: 12px;
+  height: 12px;
+  translate: -50% 0;
   display: none;
 }
-html.has-sky .rail-sun { display: block; }
+html.has-sky .rail-orb { display: block; }
+.orb-sun,
+.orb-moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.orb-sun {
+  background: #c5532f;
+  box-shadow: 0 0 6px 2px rgb(197 83 47 / .5);
+  opacity: 0;
+  scale: .5;
+}
+.orb-moon {
+  /* A crescent: the inset shadow paints the lit edge of an otherwise empty disc. */
+  box-shadow: inset -3.5px -1.5px 0 0 #e9e6f4;
+  filter: drop-shadow(0 0 4px rgb(233 230 244 / .55));
+  rotate: -20deg;
+}
 /* On small screens the rail is a thin bar along the top: each mark is a tick, without its label. */
 .rail-mark {
   position: absolute;
@@ -403,7 +421,7 @@ html.has-sky .rail-sun { display: block; }
     height: auto;
     background: linear-gradient(180deg, rgb(237 194 90 / .45), rgb(238 232 243 / .25) 30%, rgb(238 232 243 / .1));
   }
-  .rail-sun { top: calc(var(--p) * 100%); left: 50%; }
+  .rail-orb { top: calc(var(--p) * 100%); left: 50%; width: 14px; height: 14px; translate: -50% -50%; }
   .rail-mark {
     top: calc(var(--at) * 100%);
     left: -3px;

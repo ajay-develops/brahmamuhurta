@@ -10,7 +10,7 @@ const BREATH = 4; // seconds in, seconds out, like slow pranayama
 
 // The sky follows the day as the page tells it: first light at Brahma Muhurta, a rust sunrise beside
 // "When is it", plum dusk at the evening habits, night at the FAQ. Stops are pinned to where those
-// sections sit in the page, and the rail marks are placed at the same points, so sky, sun and content agree.
+// sections sit in the page, and the rail marks are placed at the same points, so sky, sun, moon and content agree.
 // Colours stay deep enough that light text keeps at least 4.5:1 over the horizon glow.
 const STOPS = {
   start: { "--sky-top": "#1e1b2e", "--sky-low": "#3d2b50", "--sky-glow": 0.35 }, // same as the CSS defaults
@@ -54,13 +54,45 @@ function sky() {
       onUpdate: (self) => rail && rail.style.setProperty("--p", self.progress.toFixed(4)),
     },
   });
-  let at = 0;
-  for (const selector of ["#when", "#tip-dinner", "#faq"]) {
-    const next = Math.max(progressAt(selector), at + 0.001);
-    skyTimeline.to(root, { ...STOPS[selector], duration: next - at });
-    at = next;
+  // Times on the timeline are scroll progress (0 to 1), so each change lands where its section sits.
+  const at = {
+    sunrise: progressAt("#when"),
+    dinner: progressAt("#tip-dinner"),
+    bed: progressAt("#tip-bed"),
+    night: progressAt("#faq"),
+  };
+  // Keep the points in order with a sliver between them, whatever the layout does.
+  at.sunrise = Math.max(at.sunrise, 0.02);
+  at.dinner = Math.max(at.dinner, at.sunrise + 0.02);
+  at.bed = Math.max(at.bed, at.dinner + 0.01);
+  at.night = Math.max(at.night, at.bed + 0.01);
+  const noon = (at.sunrise + at.dinner) / 2;
+  const span = (from, to, target, vars) => skyTimeline.to(target, { ...vars, duration: to - from }, from);
+
+  span(0, at.sunrise, root, STOPS["#when"]);
+  span(at.sunrise, at.dinner, root, STOPS["#tip-dinner"]);
+  span(at.dinner, at.night, root, STOPS["#faq"]);
+
+  // The marker: moon before dawn, sun rising to sunrise, high at noon, red and low at dinner, moon by bedtime.
+  const sun = rail?.querySelector(".orb-sun");
+  const moon = rail?.querySelector(".orb-moon");
+  if (sun && moon) {
+    gsap.set(sun, { opacity: 0, scale: 0.5, backgroundColor: "#c5532f", boxShadow: "0 0 6px 2px rgba(197,83,47,0.5)" });
+    gsap.set(moon, { opacity: 1 });
+    span(0, at.sunrise * 0.8, moon, { opacity: 0 });
+    span(at.sunrise * 0.4, at.sunrise, sun, {
+      opacity: 1, scale: 0.9, backgroundColor: "#f08a3c", boxShadow: "0 0 10px 3px rgba(240,138,60,0.55)",
+    });
+    span(at.sunrise, noon, sun, {
+      scale: 1.1, backgroundColor: "#f6cf63", boxShadow: "0 0 14px 5px rgba(246,207,99,0.6)",
+    });
+    span(noon, at.dinner, sun, {
+      scale: 0.85, backgroundColor: "#d9542f", boxShadow: "0 0 10px 3px rgba(217,84,47,0.5)",
+    });
+    span(at.dinner, at.bed, sun, { opacity: 0, scale: 0.5 });
+    span(at.dinner, at.night, moon, { opacity: 1 });
   }
-  if (at < 1) skyTimeline.to({}, { duration: 1 - at }); // hold night to the end of the page
+  skyTimeline.set({}, {}, 1); // the timeline always spans the whole page, holding night to the end
 }
 
 // The figure breathes, and on first load the chakra points light from base to crown.

@@ -4,7 +4,7 @@ Live: https://brahmamuhurta.amplify.app/
 
 Shows your next Brahma Muhurta (96 to 48 minutes before your local sunrise) from your device's location, with a guide to what it means, what happens at this hour and how to wake up for it naturally. Teachings are Sadhguru's ([Isha Foundation](https://isha.sadhguru.org/), [Save Soil](https://consciousplanet.org/)), in the site's own words. Sunrise data by [Sunrise-Sunset.org](https://sunrise-sunset.org/).
 
-Built by [ajaydevelops.in](https://ajaydevelops.in). More from the developer at [navior.tech](https://navior.tech).
+Developer: [Ajay Kumar](https://ajaydevelops.in). More from the developer: [navior.tech](https://navior.tech).
 
 ## Design
 
