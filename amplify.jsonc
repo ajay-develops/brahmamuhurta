@@ -1,0 +1,11 @@
+{
+  // Plain static site: no package.json, so there is nothing to install or build.
+  // The build only copies the files the page serves into public/, so README.md,
+  // .vscode/ and this file are not published.
+  "name": "brahmamuhurta",
+  "deploy": {
+    "install": "true",
+    "build": "rm -rf public && mkdir -p public && cp -R index.html script.js images public/",
+    "output_directory": "public"
+  }
+}
