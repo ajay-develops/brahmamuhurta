@@ -6,6 +6,17 @@ import { site, examples, tips, faqs } from "../data/content.js";
 import ogSource from "../assets/og.svg";
 
 const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, format: "png" });
+// The hero image is the largest thing on the first screen. Its preload sits at the top of <head>, so the
+// browser starts it before reading the stylesheet and fonts. These options must match the <Image> below exactly,
+// or the browser downloads two different files.
+const heroOptions = {
+  src: heroImage,
+  widths: [320, 480, 640, 960],
+  sizes: "(min-width: 768px) 22rem, min(64vw, 280px)",
+  format: "webp",
+  quality: 80,
+} as const;
+const heroPreload = await getImage(heroOptions);
 const pageUrl = new URL("/", Astro.site).href;
 const updatedLabel = new Date(site.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -36,6 +47,16 @@ const jsonLd = [
 ---
 
 <BaseLayout title={site.title} description={site.description} ogImage={ogImage.src} jsonLd={jsonLd}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/webp"
+    imagesrcset={heroPreload.srcSet.attribute}
+    imagesizes={heroOptions.sizes}
+    fetchpriority="high"
+  />
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="sky" aria-hidden="true"></div>
 
   <!-- The day as the page tells it: Brahma Muhurta beside the hero, sunrise beside "When is it",
@@ -64,18 +85,14 @@ const jsonLd = [
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero wrap" aria-labelledby="page-title">
       <div class="hero-art">
         <span class="aura" aria-hidden="true"></span>
         <Image
-          src={heroImage}
+          {...heroOptions}
           alt="Watercolour of a person meditating before dawn, with seven glowing chakra points along the spine and a crescent moon behind the head"
           class="hero-figure"
-          widths={[320, 480, 640, 960]}
-          sizes="(min-width: 768px) 22rem, min(64vw, 280px)"
-          format="webp"
-          quality={80}
           loading="eager"
           fetchpriority="high"
         />

@@ -11,15 +11,15 @@ Developer: [Ajay Kumar](https://ajaydevelops.in). More from the developer: [navi
 The page follows one day in the order its content does. Brahma Muhurta and sunrise come first, the evening habits (dinner by 7 PM, bed by 9:30 PM) further down, and night at the end.
 
 - **Sky.** As you scroll, the background moves from first light through a rust sunrise and plum dusk to night. The colours stay deep enough that light text keeps at least 4.5:1 contrast everywhere.
-- **Day rail.** A line on the left marks Brahma Muhurta, sunrise, dinner, bed and night beside the sections they belong to. A small sun moves along it as you scroll and reaches each mark as its section comes into view. Once the calculator knows your sunrise, the rail shows your own times. Below 1100 px wide it becomes a thin bar along the top of the screen.
+- **Day rail.** A line on the left marks Brahma Muhurta, sunrise, dinner, bed and night beside the sections they belong to. A marker moves along it as you scroll and reaches each mark as its section comes into view: a moon before dawn, a sun that rises, turns gold by midday and sets red by dinner, then the moon again by bedtime. Once the calculator knows your sunrise, the rail shows your own times. Below 1100 px wide it becomes a thin bar along the top of the screen.
 - **Hero.** The watercolour figure with a slow 4-second breathing glow. On first load, the chakra points light up from base to crown. Your Brahma Muhurta time is set large beside it.
-- **Type.** Tiro Devanagari Sanskrit for headings and the time (with ब्राह्म मुहूर्त above the title); Mukta for body text. Both come from Google Fonts.
+- **Type.** Tiro Devanagari Sanskrit for headings and the time (with ब्राह्म मुहूर्त above the title); Mukta for body text. Both are downloaded from Google Fonts when the site is built and served from the site itself, with fallback fonts sized to match so text doesn't move when they load.
 - **Colour.** Refined from the watercolour backgrounds of the original infographics: night `#1e1b2e`, plum `#4a3358`, ember `#c5532f`, rust `#8e4426`, olive `#77722e`, gold `#edc25a`, and mist `#eee8f3` for text.
 - **Layout.** One left-aligned reading column with no cards. The three habits are laid out as an evening schedule, and FAQ answers slide open and closed.
 
 Motion uses [GSAP](https://gsap.com/) with ScrollTrigger and is an enhancement only:
 
-- It loads after the page has finished loading (about 45 KB gzipped).
+- It loads after the page has finished loading, so it never delays the first view. The file is about 117 KB; the host currently serves it uncompressed.
 - It never loads for visitors who have turned on reduced motion.
 - No content is hidden by CSS. Without the script, the page shows a static first-light-to-night colour wash, and every word is still there for readers, search engines and AI crawlers.
 

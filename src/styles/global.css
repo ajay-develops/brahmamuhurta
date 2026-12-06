@@ -21,8 +21,9 @@
   --mist-soft: #d9d1e2;
   --hairline: rgb(238 232 243 / .16);
 
-  --serif: "Tiro Devanagari Sanskrit", "Iowan Old Style", Georgia, serif;
-  --sans: "Mukta", "Gill Sans", "Segoe UI", sans-serif;
+  /* --font-serif and --font-sans come from Astro's font setup (astro.config.mjs), with matched fallbacks. */
+  --serif: var(--font-serif, Georgia, serif);
+  --sans: var(--font-sans, Arial, sans-serif);
 
   /* Sky colours. motion.js tweens these as you scroll; without it the static gradient below applies. */
   /* Starting values: Brahma Muhurta, first light on the horizon. Keep these equal to motion.js's first stop. */
@@ -165,7 +166,7 @@ a:hover { color: var(--mist); }
 
 .hero-copy { max-width: 36rem; }
 .devanagari {
-  font-family: var(--serif);
+  font-family: var(--font-devanagari, var(--serif));
   font-size: clamp(1.5rem, 5vw, 2.25rem);
   line-height: 1.2;
   color: var(--gold);
@@ -455,3 +456,19 @@ html.has-sky .rail-orb { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Skip link: hidden until a keyboard user tabs to it, then shown at the top left. "body >" outranks the
+   rule that gives every top-level element position: relative. */
+body > .skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 10;
+  padding: .6rem 1rem;
+  background: var(--night);
+  color: var(--mist);
+  font: 500 1rem/1.4 var(--sans);
+  border-radius: 6px;
+  transform: translateY(-200%);
+}
+body > .skip-link:focus-visible { transform: none; }
