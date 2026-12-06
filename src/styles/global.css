@@ -211,11 +211,10 @@ a:hover { color: var(--mist); }
   color: var(--mist);
 }
 
-/* On phones, keep the "Use my location" button on the first screen beneath an error message: a slightly
-   smaller figure and tighter spacing (index.astro's hero sizes attribute matches the 58vw). */
+/* On phones the calculator comes first: the title, the time, and any location message with its
+   "Use my location" button sit on the first screen, and the figure follows below them. */
 @media (max-width: 767px) {
-  .hero { gap: 1rem; padding-top: .75rem; }
-  .hero-art { width: min(58vw, 280px); }
+  .hero-copy { order: -1; }
   .status { margin-top: .75rem; }
   .status + .btn-solid { margin-top: .75rem; }
 }
@@ -247,6 +246,7 @@ a:hover { color: var(--mist); }
 .prose-flow { padding-bottom: 1rem; }
 .chapter {
   max-width: 40rem;
+  margin-inline: auto;
   padding-block: 3rem;
   border-top: 1px solid var(--hairline);
 }

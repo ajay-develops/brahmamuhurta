@@ -8,7 +8,7 @@ export const site = {
   description:
     "Find your exact Brahma Muhurta time today from your local sunrise, and learn what it means, what happens at this hour and how to wake up for it naturally.",
   // Bump when the page content changes meaningfully.
-  updated: "2026-12-06",
+  updated: "2026-12-07",
   repo: "https://github.com/ajay-develops/brahmamuhurta",
   links: {
     isha: "https://isha.sadhguru.org/",

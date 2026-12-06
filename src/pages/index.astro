@@ -12,9 +12,9 @@ const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, format
 const heroOptions = {
   src: heroImage,
   widths: [320, 480, 640, 960],
-  sizes: "(min-width: 768px) 22rem, min(58vw, 280px)",
+  sizes: "(min-width: 768px) 22rem, min(64vw, 280px)",
   format: "webp",
-  quality: 80,
+  quality: 70,
 } as const;
 const heroPreload = await getImage(heroOptions);
 const pageUrl = new URL("/", Astro.site).href;
