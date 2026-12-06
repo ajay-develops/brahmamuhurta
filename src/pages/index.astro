@@ -2,7 +2,6 @@
 import { getImage, Image } from "astro:assets";
 import heroImage from "../assets/hero.png";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Illustration from "../components/Illustration.astro";
 import { site, examples, tips, faqs } from "../data/content.js";
 import ogSource from "../assets/og.svg";
 
@@ -37,7 +36,20 @@ const jsonLd = [
 ---
 
 <BaseLayout title={site.title} description={site.description} ogImage={ogImage.src} jsonLd={jsonLd}>
-  <header class="site-header">
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- The last three hours of the night, drawn to scale: Brahma Muhurta sits 96 to 48 minutes before sunrise.
+       Decorative; the same facts are in the text. Times fill in once the calculator knows your sunrise. -->
+  <div class="night-rail" aria-hidden="true">
+    <span class="rail-window"></span>
+    <span class="rail-sun"></span>
+    <span class="rail-mark rail-mark-night"><span>Night</span></span>
+    <span class="rail-mark rail-mark-start"><span data-rail="start">96 min before sunrise</span></span>
+    <span class="rail-mark rail-mark-end"><span data-rail="end">48 min before</span></span>
+    <span class="rail-mark rail-mark-rise"><span data-rail="sunrise">Sunrise</span></span>
+  </div>
+
+  <header class="site-header wrap">
     <a href="/" class="brand">Brahma Muhurta</a>
     <nav aria-label="On this page">
       <a href="#what">Meaning</a>
@@ -48,66 +60,67 @@ const jsonLd = [
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="container hero-inner">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="hero-art">
+        <span class="aura" aria-hidden="true"></span>
         <Image
           src={heroImage}
           alt="Watercolour of a person meditating before dawn, with seven glowing chakra points along the spine and a crescent moon behind the head"
           class="hero-figure"
           widths={[320, 480, 640, 960]}
-          sizes="(min-width: 768px) 340px, min(72vw, 300px)"
+          sizes="(min-width: 768px) 22rem, min(64vw, 280px)"
           format="webp"
           quality={80}
           loading="eager"
           fetchpriority="high"
         />
-        <div class="hero-copy">
-          <h1 id="page-title">Brahma Muhurta time today</h1>
-          <p class="label">Your next Brahma Muhurta</p>
-          <p id="muhurat-display" class="time" aria-live="polite">
-            Brahma Muhurta begins 1 hour 36 minutes before sunrise and ends 48 minutes before sunrise.
-          </p>
-          <p id="muhurat-date" class="when" hidden></p>
-          <p id="muhurat-status" class="status" role="status" hidden></p>
-          <button id="muhurat-retry" type="button" class="btn btn-solid" hidden>Use my location</button>
-        </div>
+        {[
+          [47.3, 17.1], [49.6, 38.6], [50.4, 46.1], [50.4, 54.1], [50.3, 62.7], [50.3, 71.4], [49.4, 79.3],
+        ].map(([x, y]) => (
+          <span class="chakra" aria-hidden="true" style={`--x:${x}%;--y:${y}%`}></span>
+        ))}
+      </div>
+
+      <div class="hero-copy">
+        <p class="devanagari" lang="sa" aria-hidden="true">ब्राह्म मुहूर्त</p>
+        <h1 id="page-title">Brahma Muhurta time today</h1>
+        <p class="label">Your next Brahma Muhurta</p>
+        <p id="muhurat-display" class="time is-rule" aria-live="polite">
+          Brahma Muhurta begins 1 hour 36 minutes before sunrise and ends 48 minutes before sunrise.
+        </p>
+        <p id="muhurat-date" class="when" hidden></p>
+        <p id="muhurat-status" class="status" role="status" hidden></p>
+        <button id="muhurat-retry" type="button" class="btn btn-solid" hidden>Use my location</button>
       </div>
     </section>
 
-    <div class="container stack">
-      <section class="panel split" aria-labelledby="what">
-        <div>
-          <h2 id="what">What is Brahma Muhurta?</h2>
-          <p class="lead">
-            <strong>Brahma Muhurta means "the time of the creator".</strong> It is a 48-minute period shortly before sunrise that yogic tradition
-            treats as the most valuable hour of the day.
-          </p>
-          <p>
-            Sadhguru describes it as the time when you can create yourself. In the early morning you can, in a sense, take the creator's place,
-            and shape yourself into the person you want to be.
-          </p>
-        </div>
-        <Illustration name="yoga" class="side-art" />
+    <div class="wrap prose-flow">
+      <section class="chapter" aria-labelledby="what">
+        <h2 id="what">What is Brahma Muhurta?</h2>
+        <p class="lead">
+          <strong>Brahma Muhurta means "the time of the creator".</strong> It is a 48-minute period shortly before sunrise that yogic tradition
+          treats as the most valuable hour of the day.
+        </p>
+        <p>
+          Sadhguru describes it as the time when you can create yourself. In the early morning you can, in a sense, take the creator's place,
+          and shape yourself into the person you want to be.
+        </p>
       </section>
 
-      <section class="panel" aria-labelledby="when">
-        <div class="split">
-          <div>
-            <h2 id="when">When is Brahma Muhurta?</h2>
-            <p class="lead">
-              <strong>Brahma Muhurta begins 96 minutes before sunrise and ends 48 minutes before sunrise.</strong>{" "}              A day is traditionally divided into 30 muhurtas of 48 minutes each, and this is the second-to-last one before dawn.
-            </p>
-            <p>
-              Sadhguru puts it another way: if night runs from sunset to sunrise, Brahma Muhurta falls in its last quarter. On the clock that is
-              usually somewhere between about 3:30 and 5:30 or 6:00 AM, depending on when the sun rises. He adds that this clock-time guide holds
-              only up to about 33 degrees latitude. Further north or south, sunrise shifts too much through the year, so it is better to count back
-              from your actual sunrise, which is what the calculator above does.
-            </p>
-          </div>
-          <Illustration name="globe" class="side-art" />
-        </div>
+      <section class="chapter" aria-labelledby="when">
+        <h2 id="when">When is Brahma Muhurta?</h2>
+        <p class="lead">
+          <strong>Brahma Muhurta begins 96 minutes before sunrise and ends 48 minutes before sunrise.</strong>{" "}
+          A day is traditionally divided into 30 muhurtas of 48 minutes each, and this is the second-to-last one before dawn.
+        </p>
+        <p>
+          Sadhguru puts it another way: if night runs from sunset to sunrise, Brahma Muhurta falls in its last quarter. On the clock that is
+          usually somewhere between about 3:30 and 5:30 or 6:00 AM, depending on when the sun rises. He adds that this clock-time guide holds
+          only up to about 33 degrees latitude. Further north or south, sunrise shifts too much through the year, so it is better to count back
+          from your actual sunrise, which is what the calculator above does.
+        </p>
         <h3>How to calculate it yourself</h3>
-        <ol>
+        <ol class="steps">
           <li>Find today's sunrise time for your location.</li>
           <li>Subtract 1 hour 36 minutes (96 minutes): this is when Brahma Muhurta <strong>begins</strong>.</li>
           <li>Subtract 48 minutes from sunrise: this is when it <strong>ends</strong>.</li>
@@ -127,88 +140,89 @@ const jsonLd = [
         </div>
       </section>
 
-      <section class="panel split" aria-labelledby="happens">
-        <div>
-          <h2 id="happens">What happens during Brahma Muhurta?</h2>
-          <p class="lead">
-            <strong>According to Sadhguru, the pineal gland is at its most active during Brahma Muhurta.</strong>
-          </p>
-          <p>
-            He explains that this makes it a time when you can become stable, and when a sense of ease comes on its own, without effort.
-            It is why so many traditions choose the hour before dawn for meditation.
-          </p>
-        </div>
-        <Illustration name="chakras" class="side-art side-art-tall" />
+      <section class="chapter" aria-labelledby="happens">
+        <h2 id="happens">What happens during Brahma Muhurta?</h2>
+        <p class="lead">
+          <strong>According to Sadhguru, the pineal gland is at its most active during Brahma Muhurta.</strong>
+        </p>
+        <p>
+          He explains that this makes it a time when you can become stable, and when a sense of ease comes on its own, without effort.
+          It is why so many traditions choose the hour before dawn for meditation.
+        </p>
       </section>
 
-      <section class="panel split reverse" aria-labelledby="practice">
-        <div>
-          <h2 id="practice">Why is it the best time for spiritual practice?</h2>
-          <p class="lead">
-            <strong>Sadhguru says a practice done at this time bears the most fruit.</strong>
-          </p>
-          <p>
-            He compares it to a seed that finds exactly the support it needs to sprout. His advice is to sit up and do the practice you have been
-            properly initiated into, not something picked up from a book. This part of his guidance is meant for people who have received such
-            an initiation.
-          </p>
-        </div>
-        <Illustration name="figure" class="side-art" />
+      <section class="chapter" aria-labelledby="practice">
+        <h2 id="practice">Why is it the best time for spiritual practice?</h2>
+        <p class="lead">
+          <strong>Sadhguru says a practice done at this time bears the most fruit.</strong>
+        </p>
+        <p>
+          He compares it to a seed that finds exactly the support it needs to sprout. His advice is to sit up and do the practice you have been
+          properly initiated into, not something picked up from a book. This part of his guidance is meant for people who have received such
+          an initiation.
+        </p>
       </section>
 
-      <section class="panel" aria-labelledby="wake">
-        <div class="split">
-          <div>
-            <h2 id="wake">How to wake up at Brahma Muhurta naturally</h2>
-            <p class="lead">
-              <strong>With regular yoga practice, you can wake up for Brahma Muhurta without an alarm.</strong>
-            </p>
-            <p>
-              Sadhguru says that once your body's rhythm settles into the rhythm of the planet, you will find yourself waking on your own every
-              morning, somewhere between about 3:20 and 3:40. Three habits help you get there:
-            </p>
-          </div>
-          <Illustration name="hourglass" class="side-art" />
-        </div>
-        <ol class="tips">
+      <section class="chapter" aria-labelledby="wake">
+        <h2 id="wake">How to wake up at Brahma Muhurta naturally</h2>
+        <p class="lead">
+          <strong>With regular yoga practice, you can wake up for Brahma Muhurta without an alarm.</strong>
+        </p>
+        <p>
+          Sadhguru says that once your body's rhythm settles into the rhythm of the planet, you will find yourself waking on your own every
+          morning, somewhere between about 3:20 and 3:40. Three habits help you get there:
+        </p>
+        <ol class="schedule">
           {tips.map((tip) => (
-            <li class="tip" id={tip.id}>
-              <Illustration name={tip.icon as "yoga" | "dinner" | "bed"} class="tip-art" />
-              <p class="tip-label">{tip.label}</p>
-              <h3>{tip.title}</h3>
-              <p>{tip.text}</p>
+            <li class="schedule-item" id={tip.id}>
+              <p class="schedule-when">{tip.when}</p>
+              <div>
+                <h3>{tip.title}</h3>
+                <p>{tip.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section class="panel" aria-labelledby="faq">
+      <section class="chapter" aria-labelledby="faq">
         <h2 id="faq">Frequently asked questions</h2>
-        {faqs.map((faq) => (
-          <details>
-            <summary><h3>{faq.question}</h3></summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details>
+              <summary><h3>{faq.question}</h3></summary>
+              <div class="answer"><p>{faq.answer}</p></div>
+            </details>
+          ))}
+        </div>
       </section>
 
-      <div class="actions">
+      <p class="actions">
         <a href="https://consciousplanet.org/" class="btn btn-outline" rel="noopener">Save Soil</a>
-      </div>
+      </p>
     </div>
   </main>
 
-  <footer class="site-footer container">
+  <footer class="site-footer wrap">
     <p>
-      Teachings on this page are Sadhguru's, as shared by
+      Teachings on this page are Sadhguru's, as shared by{" "}
       <a href={site.source.url} rel="noopener">{site.source.name}</a>, in our own words.
     </p>
-    <p>
-      Sunrise data by <a href="https://sunrise-sunset.org/" rel="noopener">Sunrise-Sunset.org</a> ·
-      <a href={site.repo} rel="noopener">Source code on GitHub</a> ·
-      Last updated <time datetime={site.updated}>{updatedLabel}</time>
-    </p>
+    <ul class="footer-links">
+      <li>Sunrise data by <a href="https://sunrise-sunset.org/" rel="noopener">Sunrise-Sunset.org</a></li>
+      <li><a href={site.repo} rel="noopener">Source code on GitHub</a></li>
+      <li>Last updated <time datetime={site.updated}>{updatedLabel}</time></li>
+    </ul>
   </footer>
 
   <script src="../scripts/calculator.js"></script>
+  <script>
+    // Gentle motion, loaded only after the page has finished loading, and never for people who asked for reduced motion.
+    const start = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      import("../scripts/motion.js").then((m) => m.init());
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  </script>
 </BaseLayout>

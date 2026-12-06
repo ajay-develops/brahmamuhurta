@@ -18,6 +18,12 @@ function showStatus(message, isError = false) {
   statusEl.classList.toggle("is-error", isError);
 }
 
+// The fallback rule is a sentence; a calculated time is set large. The class switches between the two styles.
+function showRule(message = FALLBACK) {
+  timeEl.textContent = message;
+  timeEl.classList.add("is-rule");
+}
+
 function minutesBefore(date, minutes) {
   return new Date(date.getTime() - minutes * 60 * 1000);
 }
@@ -73,10 +79,20 @@ async function nextBrahmaMuhurta(lat, lng) {
 }
 
 function render(win) {
-  timeEl.textContent = `${formatTime(win.start, win.tzid)} – ${formatTime(win.end, win.tzid)}`;
-  dateEl.textContent = `${formatDate(win.start, win.tzid)} · sunrise at ${formatTime(win.sunrise, win.tzid)}`;
+  // Each time is kept on one line, so a wrap falls at the dash and never between "5:41" and "AM".
+  const part = (text) => Object.assign(document.createElement("span"), { className: "clock", textContent: text });
+  timeEl.replaceChildren(part(formatTime(win.start, win.tzid)), " – ", part(formatTime(win.end, win.tzid)));
+  timeEl.classList.remove("is-rule");
+  dateEl.textContent = `${formatDate(win.start, win.tzid)}, sunrise at ${formatTime(win.sunrise, win.tzid)}`;
   dateEl.hidden = false;
   showStatus("");
+  // Label the night rail with this location's times.
+  const labels = { start: win.start, end: win.end, sunrise: win.sunrise };
+  for (const [name, date] of Object.entries(labels)) {
+    const el = document.querySelector(`[data-rail="${name}"]`);
+    if (el) el.textContent = name === "sunrise" ? `Sunrise ${formatTime(date, win.tzid)}` : formatTime(date, win.tzid);
+  }
+  document.dispatchEvent(new CustomEvent("muhurta:rendered"));
 }
 
 // Cache the result on this device until the window ends, keyed by rounded coordinates.
@@ -100,11 +116,11 @@ function writeCache(key, win) {
 
 function locate() {
   if (!("geolocation" in navigator)) {
-    timeEl.textContent = FALLBACK;
+    showRule();
     showStatus("Your browser can't share its location, so here is the rule instead.", true);
     return;
   }
-  timeEl.textContent = "Calculating the time…";
+  showRule("Calculating the time…");
   showStatus("");
   retryBtn.hidden = true;
 
@@ -116,20 +132,20 @@ function locate() {
       try {
         const win = await nextBrahmaMuhurta(coords.latitude, coords.longitude);
         if (!win) {
-          timeEl.textContent = FALLBACK;
+          showRule();
           showStatus("The sun doesn't rise at your location in the coming days (polar night or midnight sun).", true);
           return;
         }
         render(win);
         writeCache(key, win);
       } catch {
-        timeEl.textContent = FALLBACK;
+        showRule();
         showStatus("Couldn't look up today's sunrise. Check your connection and try again.", true);
         retryBtn.hidden = false;
       }
     },
     () => {
-      timeEl.textContent = FALLBACK;
+      showRule();
       showStatus(
         "Brahma Muhurta depends on your sunrise. Allow location access to see the exact time for where you are.",
         true,

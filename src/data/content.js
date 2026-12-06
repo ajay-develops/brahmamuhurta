@@ -23,22 +23,19 @@ export const examples = [
 export const tips = [
   {
     id: "tip-yoga",
-    icon: "yoga",
-    label: "Tip 1",
+    when: "Every day",
     title: "Practise yoga every day",
     text: "Keep a daily yogic practice, such as Hatha Yoga and kriyas. Sadhguru describes this as bringing your system into alignment with the larger order of nature, which is what lets your body wake on its own.",
   },
   {
     id: "tip-dinner",
-    icon: "dinner",
-    label: "Tip 2",
+    when: "By 7 PM",
     title: "Eat an early, light dinner",
     text: "Finish dinner by about 7 PM. Make at least half of the meal raw food, and chew each mouthful thoroughly, around 24 times, so the body isn't still digesting when you sleep.",
   },
   {
     id: "tip-bed",
-    icon: "bed",
-    label: "Tip 3",
+    when: "By 9:30 PM",
     title: "Go to bed early",
     text: "Wind down with a shower and a few minutes of meditation, and be in bed by about 9:30 PM, so you have had enough rest by the time Brahma Muhurta arrives.",
   },
