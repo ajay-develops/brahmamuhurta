@@ -10,5 +10,5 @@ Brahma Muhurta is the 48-minute period that begins 96 minutes (1 hour 36 minutes
 
 ## Sources
 
-- Teachings: Sadhguru, as shared by Yogi Re! (https://yogire.com/), summarised in the site's own words.
+- Teachings: Sadhguru (https://isha.sadhguru.org/), summarised in the site's own words.
 - Sunrise times: Sunrise-Sunset.org API (https://sunrise-sunset.org/).

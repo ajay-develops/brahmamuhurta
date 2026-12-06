@@ -232,8 +232,6 @@ a:hover { color: var(--mist); }
 }
 .btn-solid { background: var(--gold); color: var(--night); border: 0; margin-top: 1.25rem; }
 .btn-solid:hover { background: var(--mist); color: var(--night); }
-.btn-outline { border: 1px solid var(--gold); color: var(--gold); }
-.btn-outline:hover { background: var(--gold); color: var(--night); }
 
 /* ---------- Reading column ---------- */
 .prose-flow { padding-bottom: 1rem; }
@@ -338,7 +336,6 @@ summary:hover h3 { color: var(--gold); }
 .answer { overflow: hidden; }
 .answer p { margin: 0 0 1.1rem; max-width: 36rem; }
 
-.actions { margin: 2rem 0 0; }
 
 /* ---------- Footer ---------- */
 .site-footer {

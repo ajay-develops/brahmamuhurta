@@ -21,7 +21,7 @@ const jsonLd = [
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     dateModified: site.updated,
-    creator: { "@type": "Person", name: "ajay-develops", url: "https://github.com/ajay-develops" },
+    creator: { "@type": "Person", name: "ajay-develops", url: site.links.developer },
   },
   {
     "@context": "https://schema.org",
@@ -202,20 +202,20 @@ const jsonLd = [
         </div>
       </section>
 
-      <p class="actions">
-        <a href="https://consciousplanet.org/" class="btn btn-outline" rel="noopener">Save Soil</a>
-      </p>
     </div>
   </main>
 
   <footer class="site-footer wrap">
     <p>
-      Teachings on this page are Sadhguru's, as shared by{" "}
-      <a href={site.source.url} rel="noopener">{site.source.name}</a>, in our own words.
+      Teachings on this page are Sadhguru's, in our own words. Find more of his work at the{" "}
+      <a href={site.links.isha} rel="noopener">Isha Foundation</a> and{" "}
+      <a href={site.links.saveSoil} rel="noopener">Save Soil</a>.
     </p>
     <ul class="footer-links">
       <li>Sunrise data by <a href="https://sunrise-sunset.org/" rel="noopener">Sunrise-Sunset.org</a></li>
       <li><a href={site.repo} rel="noopener">Source code on GitHub</a></li>
+      <li>Developer: <a href={site.links.developer} rel="noopener">ajaydevelops.in</a></li>
+      <li><a href={site.links.moreFromDeveloper} rel="noopener">More from the developer</a></li>
       <li>Last updated <time datetime={site.updated}>{updatedLabel}</time></li>
     </ul>
   </footer>

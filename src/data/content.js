@@ -1,6 +1,6 @@
 // Page copy shared by the visible page and its structured data (JSON-LD),
 // so search engines and AI answer engines read exactly what visitors see.
-// The teachings are Sadhguru's, as shared by Yogi Re! (yogire.com); the wording here is our own.
+// The teachings are Sadhguru's; the wording here is our own.
 
 export const site = {
   name: "Brahma Muhurta Calculator",
@@ -10,7 +10,12 @@ export const site = {
   // Bump when the page content changes meaningfully.
   updated: "2026-12-06",
   repo: "https://github.com/ajay-develops/brahmamuhurta",
-  source: { name: "Yogi Re!", url: "https://yogire.com/" },
+  links: {
+    isha: "https://isha.sadhguru.org/",
+    saveSoil: "https://consciousplanet.org/",
+    developer: "https://ajaydevelops.in",
+    moreFromDeveloper: "https://navior.tech",
+  },
 };
 
 export const examples = [
