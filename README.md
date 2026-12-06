@@ -1,6 +1,6 @@
 # Brahma Muhurta Calculator
 
-Live: https://brahmamuhurta.amplify.app/
+Live: https://brahmamuhurta.ajaydevelops.in/
 
 Shows your next Brahma Muhurta (96 to 48 minutes before your local sunrise) from your device's location, with a guide to what it means, what happens at this hour and how to wake up for it naturally. Teachings are Sadhguru's ([Isha Foundation](https://isha.sadhguru.org/), [Save Soil](https://consciousplanet.org/)), in the site's own words. Sunrise data by [Sunrise-Sunset.org](https://sunrise-sunset.org/).
 
@@ -19,7 +19,7 @@ The page follows one day in the order its content does. Brahma Muhurta and sunri
 
 Motion uses [GSAP](https://gsap.com/) with ScrollTrigger and is an enhancement only:
 
-- It loads after the page has finished loading, so it never delays the first view. The file is about 117 KB; the host currently serves it uncompressed.
+- It loads after the page has finished loading, so it never delays the first view. The file is about 117 KB, or about 45 KB compressed.
 - It never loads for visitors who have turned on reduced motion.
 - No content is hidden by CSS. Without the script, the page shows a static first-light-to-night colour wash, and every word is still there for readers, search engines and AI crawlers.
 
@@ -43,11 +43,7 @@ npm run build    # writes the site to dist/
 
 ## Deploy
 
-Hosted on AWS Amplify. `amplify.jsonc` holds the build settings.
+Hosted on [Vercel](https://vercel.com/) (Hobby plan), with the subdomain `brahmamuhurta.ajaydevelops.in` pointed at it by a CNAME record at the domain's DNS provider.
 
-- Every push to `main` deploys production.
-- To check a change first, deploy the working copy to the preview environment:
-
-```bash
-aws amplifygen3 deploy -e preview
-```
+- Every push to `main` deploys production. Every other branch and pull request gets its own preview URL.
+- Vercel compresses responses. `vercel.json` marks the build's fingerprinted files (`/_astro/*`) as cacheable for a year; their names change whenever their content does.
