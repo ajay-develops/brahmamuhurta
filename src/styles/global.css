@@ -373,6 +373,7 @@ summary:hover h3 { color: var(--gold); }
   width: 12px;
   height: 12px;
   translate: -50% 0;
+  z-index: 1; /* above the tick marks it passes */
   display: none;
 }
 html.has-sky .rail-orb { display: block; }
