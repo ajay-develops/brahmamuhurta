@@ -107,15 +107,28 @@ const jsonLd = [
       </div>
 
       <div class="hero-copy">
-        <p class="devanagari" lang="sa" aria-hidden="true">ब्राह्म मुहूर्त</p>
-        <h1 id="page-title">Brahma Muhurta time today</h1>
-        <p class="label">Your next Brahma Muhurta</p>
-        <p id="muhurat-display" class="time is-rule" aria-live="polite">
-          Brahma Muhurta begins 1 hour 36 minutes before sunrise and ends 48 minutes before sunrise.
-        </p>
-        <p id="muhurat-date" class="when" hidden></p>
+        <div class="hero-title">
+          <h1 id="page-title">Brahma Muhurta time today</h1>
+          <span class="devanagari" lang="sa" aria-hidden="true">ब्राह्म मुहूर्त</span>
+        </div>
+        <p id="muhurat-display" class="time is-rule" aria-live="polite">96 to 48 minutes before sunrise</p>
+        <p id="muhurat-date" class="when">Share your location and this becomes your exact time for the coming dawn.</p>
+        <!-- The window as a line: 48 minutes of Brahma Muhurta, then the 48 minutes to sunrise. The marks are
+             placed by the rule, so they hold for any location; calculator.js only fills in the times. -->
+        <div class="window" role="img" aria-label="Brahma Muhurta lasts 48 minutes and ends 48 minutes before sunrise.">
+          <span class="window-span window-span-bm">Brahma Muhurta</span>
+          <span class="window-span window-span-gap">48 min to sunrise</span>
+          <span class="window-track"></span>
+          <span class="window-bm"></span>
+          <span class="window-gap"></span>
+          <span class="window-sun"></span>
+          <span class="window-at window-at-start" data-window="start">96 min before</span>
+          <span class="window-at window-at-end" data-window="end">48 min before</span>
+          <span class="window-at window-at-sunrise" data-window="sunrise">Sunrise</span>
+        </div>
         <p id="muhurat-status" class="status" role="status" hidden></p>
         <button id="muhurat-retry" type="button" class="btn btn-solid" hidden>Use my location</button>
+        <button id="muhurat-calendar" type="button" class="btn btn-solid" hidden>Add to my calendar</button>
       </div>
     </section>
 

@@ -8,20 +8,35 @@ const timeEl = document.querySelector("#muhurat-display");
 const dateEl = document.querySelector("#muhurat-date");
 const statusEl = document.querySelector("#muhurat-status");
 const retryBtn = document.querySelector("#muhurat-retry");
+const calendarBtn = document.querySelector("#muhurat-calendar");
+const windowEl = document.querySelector(".window");
 
-const FALLBACK =
-  "Brahma Muhurta begins 1 hour 36 minutes before sunrise and ends 48 minutes before sunrise.";
+const FALLBACK = "96 to 48 minutes before sunrise";
+const HINT = dateEl.textContent;
+let current = null; // the window on screen, for the countdown and the calendar file
+let tick;
 
 function showStatus(message, isError = false) {
   statusEl.textContent = message;
   statusEl.hidden = !message;
   statusEl.classList.toggle("is-error", isError);
+  // An error message replaces the "share your location" hint, which would only repeat it.
+  if (isError) dateEl.hidden = true;
 }
 
 // The fallback rule is a sentence; a calculated time is set large. The class switches between the two styles.
 function showRule(message = FALLBACK) {
   timeEl.textContent = message;
   timeEl.classList.add("is-rule");
+  current = null;
+  clearInterval(tick);
+  calendarBtn.hidden = true;
+  dateEl.textContent = HINT;
+  dateEl.hidden = false;
+  for (const [name, text] of [["start", "96 min before"], ["end", "48 min before"], ["sunrise", "Sunrise"]]) {
+    windowEl.querySelector(`[data-window="${name}"]`).textContent = text;
+  }
+  windowEl.setAttribute("aria-label", "Brahma Muhurta lasts 48 minutes and ends 48 minutes before sunrise.");
 }
 
 function minutesBefore(date, minutes) {
@@ -34,6 +49,28 @@ function formatTime(date, timeZone) {
     minute: "2-digit",
     timeZone,
   }).format(date);
+}
+
+// The start without AM/PM when the end shares it, so "4:53" sits large and "to 5:41 AM" beside it.
+function formatStart(start, end, timeZone) {
+  const fmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZone });
+  const period = (d) => fmt.formatToParts(d).find((p) => p.type === "dayPeriod")?.value;
+  if (!period(start) || period(start) !== period(end)) return fmt.format(start);
+  return fmt
+    .formatToParts(start)
+    .filter((p) => p.type !== "dayPeriod")
+    .map((p) => p.value)
+    .join("")
+    .trim();
+}
+
+function duration(ms) {
+  const total = Math.ceil(ms / 60000);
+  if (total < 1) return "less than a minute";
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  const part = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+  return [h && part(h, "hour"), m && part(m, "minute")].filter(Boolean).join(" ");
 }
 
 function formatDate(date, timeZone) {
@@ -79,13 +116,25 @@ async function nextBrahmaMuhurta(lat, lng) {
 }
 
 function render(win) {
-  // Each time is kept on one line, so a wrap falls at the dash and never between "5:41" and "AM".
-  const part = (text) => Object.assign(document.createElement("span"), { className: "clock", textContent: text });
-  timeEl.replaceChildren(part(formatTime(win.start, win.tzid)), " – ", part(formatTime(win.end, win.tzid)));
+  current = win;
+  const part = (className, text) => Object.assign(document.createElement("span"), { className, textContent: text });
+  timeEl.replaceChildren(
+    part("clock-start", formatStart(win.start, win.end, win.tzid)),
+    " ",
+    part("clock-end", `to ${formatTime(win.end, win.tzid)}`),
+  );
   timeEl.classList.remove("is-rule");
-  dateEl.textContent = `${formatDate(win.start, win.tzid)}, sunrise at ${formatTime(win.sunrise, win.tzid)}`;
-  dateEl.hidden = false;
   showStatus("");
+  calendarBtn.hidden = false;
+
+  const start = formatTime(win.start, win.tzid);
+  const end = formatTime(win.end, win.tzid);
+  const sunrise = formatTime(win.sunrise, win.tzid);
+  windowEl.querySelector('[data-window="start"]').textContent = start;
+  windowEl.querySelector('[data-window="end"]').textContent = end;
+  windowEl.querySelector('[data-window="sunrise"]').textContent = `Sunrise ${sunrise}`;
+  windowEl.setAttribute("aria-label", `Brahma Muhurta from ${start} to ${end}, then 48 minutes to sunrise at ${sunrise}.`);
+
   // Label the day rail with this location's times.
   const rail = (name, date) => {
     const el = document.querySelector(`[data-rail="${name}"]`);
@@ -94,7 +143,67 @@ function render(win) {
   rail("start", win.start);
   rail("end", win.end);
   rail("sunrise", win.sunrise);
+
+  updateCountdown();
+  clearInterval(tick);
+  tick = setInterval(updateCountdown, 30 * 1000);
   document.dispatchEvent(new CustomEvent("muhurta:rendered"));
+}
+
+// The line under the time says when it is and how long until it starts (or how long is left).
+function updateCountdown() {
+  if (!current) return;
+  const now = new Date();
+  if (now >= current.end) {
+    clearInterval(tick);
+    locate(); // this window has ended: look up the next one
+    return;
+  }
+  const day = formatDate(current.start, current.tzid);
+  dateEl.textContent =
+    now < current.start
+      ? `${day}. It begins in ${duration(current.start - now)}.`
+      : `${day}. It is happening now, for another ${duration(current.end - now)}.`;
+  dateEl.hidden = false;
+}
+
+// A calendar file for this one window. Sunrise moves each day, so it is a single event, not a repeating one.
+function downloadCalendar() {
+  if (!current) return;
+  const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//brahmamuhurta.ajaydevelops.in//Brahma Muhurta//EN",
+    "BEGIN:VEVENT",
+    `UID:${stamp(current.start)}@brahmamuhurta.ajaydevelops.in`,
+    `DTSTAMP:${stamp(new Date())}`,
+    `DTSTART:${stamp(current.start)}`,
+    `DTEND:${stamp(current.end)}`,
+    "SUMMARY:Brahma Muhurta",
+    `DESCRIPTION:Begins 96 minutes before sunrise (${formatTime(current.sunrise, current.tzid)}) and ends 48 minutes before it.`,
+    "URL:https://brahmamuhurta.ajaydevelops.in/",
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Brahma Muhurta begins in 10 minutes",
+    "TRIGGER:-PT10M",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ]
+    // Calendar files fold lines longer than 75 bytes; a leading space marks a continuation.
+    .map((line) => line.match(/.{1,72}/g)?.join("\r\n ") ?? "")
+    .join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  const link = Object.assign(document.createElement("a"), {
+    href: url,
+    download: `brahma-muhurta-${new Intl.DateTimeFormat("en-CA", { timeZone: current.tzid }).format(current.start)}.ics`,
+  });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // Cache the result on this device until the window ends, keyed by rounded coordinates.
@@ -166,4 +275,5 @@ function locate() {
 }
 
 retryBtn.addEventListener("click", locate);
+calendarBtn.addEventListener("click", downloadCalendar);
 locate();
