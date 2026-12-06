@@ -1,6 +1,8 @@
-/* Direction: "the last quarter of the night".
-   The page is the hours before sunrise. The sky behind it moves from night through plum and rust to a
-   low gold horizon as you scroll, and a rail on the left draws those hours to scale.
+/* Direction: a day that starts at Brahma Muhurta.
+   The page follows the day in the order its content does: Brahma Muhurta and sunrise at the top, the
+   evening habits (dinner, bed) further down, night at the end. The sky behind it moves from first light
+   through a rust sunrise and plum dusk to night as you scroll, and a rail on the left marks those times
+   beside the sections they belong to.
    Palette refined from the original watercolour infographics: indigo, plum, ember, rust, olive, gold. */
 
 *,
@@ -23,9 +25,10 @@
   --sans: "Mukta", "Gill Sans", "Segoe UI", sans-serif;
 
   /* Sky colours. motion.js tweens these as you scroll; without it the static gradient below applies. */
+  /* Starting values: Brahma Muhurta, first light on the horizon. Keep these equal to motion.js's first stop. */
   --sky-top: #1e1b2e;
-  --sky-low: #2a2140;
-  --sky-glow: 0;
+  --sky-low: #3d2b50;
+  --sky-glow: .35;
 
   color-scheme: dark;
   font-family: var(--sans);
@@ -36,16 +39,17 @@
   -webkit-text-size-adjust: 100%;
 }
 
-/* Static fallback: the whole document is one long night-to-dawn wash, so the story reads even with no script. */
+/* Static fallback: the whole document is one long first-light-to-night wash, so the story reads even with no script. */
 html {
   background-image: linear-gradient(
     180deg,
-    var(--night-deep) 0%,
-    var(--night) 18%,
-    #2c2240 40%,
-    #452c4a 62%,
-    #5e3130 82%,
-    #74392a 100%
+    #2a2140 0%,
+    #4a2e44 14%,
+    #5e3130 28%,
+    #4a2a3a 52%,
+    #2c2240 72%,
+    var(--night) 86%,
+    var(--night-deep) 100%
   );
 }
 
@@ -77,13 +81,13 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(120% 55% at 50% 118%, rgb(237 194 90 / calc(var(--sky-glow) * .32)), transparent 70%),
-    radial-gradient(90% 50% at 15% 105%, rgb(197 83 47 / calc(var(--sky-glow) * .35)), transparent 70%),
+    radial-gradient(90% 50% at 15% 105%, rgb(197 83 47 / calc(var(--sky-glow) * .22)), transparent 70%),
     linear-gradient(180deg, var(--sky-top), var(--sky-low));
 }
 html.has-sky .sky { display: block; }
 html.has-sky { background-image: none; }
 
-body > :not(.sky, .night-rail) { position: relative; z-index: 2; }
+body > :not(.sky, .day-rail) { position: relative; z-index: 2; }
 
 [hidden] { display: none !important; }
 
@@ -343,22 +347,15 @@ summary:hover h3 { color: var(--gold); }
   padding-block: 2rem 3rem;
   border-top: 1px solid var(--hairline);
 }
-/* The dawn glow peaks right behind the footer at the end of the scroll. A soft full-width shade keeps the
-   gold links and text above 4.5:1 there while the glow still shows above it. */
-.site-footer::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -100vw;
-  background: linear-gradient(rgb(22 20 31 / 0), rgb(22 20 31 / .4) 1.5rem);
-}
 .site-footer p { margin: 0 0 .5rem; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 
-/* ---------- Night rail ----------
-   Top = three hours before sunrise, bottom = sunrise. Brahma Muhurta (96 to 48 min before) is the gold band.
-   motion.js sets --p (0 to 1) from scroll position to move the sun along it. */
-.night-rail {
+/* ---------- Day rail ----------
+   Brahma Muhurta at the top, night at the bottom. Each mark sits beside the section it belongs to:
+   motion.js sets --at on each mark from where that section falls in the page, and --p (0 to 1) from the
+   scroll position, so the sun reaches a mark as its section comes into view. The --at values in the
+   markup are approximate defaults for when motion.js does not run. */
+.day-rail {
   --p: 0;
   position: fixed;
   z-index: 3;
@@ -368,12 +365,6 @@ summary:hover h3 { color: var(--gold); }
   height: 3px;
   background: rgb(238 232 243 / .12);
   pointer-events: none;
-}
-.rail-window {
-  position: absolute;
-  inset: 0 26.7% 0 46.7%;
-  background: var(--gold);
-  opacity: .7;
 }
 .rail-sun {
   position: absolute;
@@ -388,7 +379,17 @@ summary:hover h3 { color: var(--gold); }
   display: none;
 }
 html.has-sky .rail-sun { display: block; }
-.rail-mark { display: none; }
+/* On small screens the rail is a thin bar along the top: each mark is a tick, without its label. */
+.rail-mark {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  height: 100%;
+  background: rgb(238 232 243 / .55);
+}
+.rail-mark-bm { background: var(--gold); width: 3px; }
+.rail-mark > span { display: none; }
 
 @media (min-width: 1100px) {
   .wrap {
@@ -396,40 +397,36 @@ html.has-sky .rail-sun { display: block; }
     margin-left: max(11rem, calc((100vw - 60rem) / 2));
     margin-right: auto;
   }
-  .night-rail {
+  .day-rail {
     left: 2.25rem;
     right: auto;
     top: 14vh;
     bottom: 8vh;
     width: 1px;
     height: auto;
-    background: linear-gradient(180deg, rgb(238 232 243 / .08), rgb(238 232 243 / .3));
+    background: linear-gradient(180deg, rgb(237 194 90 / .45), rgb(238 232 243 / .25) 30%, rgb(238 232 243 / .1));
   }
-  .rail-window { inset: 46.7% -1px 26.7% -1px; width: 3px; border-radius: 2px; }
   .rail-sun { top: calc(var(--p) * 100%); left: 50%; }
   .rail-mark {
-    display: block;
-    position: absolute;
-    left: 0;
-    width: 7.5rem;
-    font-size: .8125rem;
-    line-height: 1.2;
-    color: var(--mist-soft);
-  }
-  .rail-mark::before {
-    content: "";
-    position: absolute;
+    top: calc(var(--at) * 100%);
     left: -3px;
-    top: 50%;
     width: 7px;
     height: 1px;
+    font-size: .8125rem;
+    line-height: 1.25;
+    color: var(--mist-soft);
     background: currentColor;
   }
-  .rail-mark > span { position: absolute; left: .85rem; top: 0; translate: 0 -50%; }
-  .rail-mark-night { top: 0; }
-  .rail-mark-start { top: 46.7%; color: var(--gold); }
-  .rail-mark-end { top: 73.3%; color: var(--gold); }
-  .rail-mark-rise { top: 100%; }
+  .rail-mark-bm { color: var(--gold); width: 7px; }
+  .rail-mark > span {
+    display: block;
+    position: absolute;
+    left: 1.1rem;
+    top: 0;
+    width: 7.5rem;
+    translate: 0 -50%;
+  }
+  .rail-mark small { display: block; font-size: inherit; color: var(--mist-soft); }
 }
 
 @media (prefers-reduced-motion: reduce) {

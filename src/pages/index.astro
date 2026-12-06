@@ -38,15 +38,20 @@ const jsonLd = [
 <BaseLayout title={site.title} description={site.description} ogImage={ogImage.src} jsonLd={jsonLd}>
   <div class="sky" aria-hidden="true"></div>
 
-  <!-- The last three hours of the night, drawn to scale: Brahma Muhurta sits 96 to 48 minutes before sunrise.
-       Decorative; the same facts are in the text. Times fill in once the calculator knows your sunrise. -->
-  <div class="night-rail" aria-hidden="true">
-    <span class="rail-window"></span>
+  <!-- The day as the page tells it: Brahma Muhurta beside the hero, sunrise beside "When is it",
+       the evening habits beside their schedule, night at the FAQ. Decorative; the same facts are in the text.
+       Times fill in once the calculator knows your sunrise. -->
+  <div class="day-rail" aria-hidden="true">
     <span class="rail-sun"></span>
-    <span class="rail-mark rail-mark-night"><span>Night</span></span>
-    <span class="rail-mark rail-mark-start"><span data-rail="start">96 min before sunrise</span></span>
-    <span class="rail-mark rail-mark-end"><span data-rail="end">48 min before</span></span>
-    <span class="rail-mark rail-mark-rise"><span data-rail="sunrise">Sunrise</span></span>
+    <span class="rail-mark rail-mark-bm" data-anchor="#page-title" style="--at:0">
+      <span>Brahma Muhurta<small data-rail="window">96 to 48 min before sunrise</small></span>
+    </span>
+    <span class="rail-mark" data-anchor="#when" style="--at:.22">
+      <span>Sunrise<small data-rail="sunrise"></small></span>
+    </span>
+    <span class="rail-mark" data-anchor="#tip-dinner" style="--at:.6"><span>Dinner by 7 PM</span></span>
+    <span class="rail-mark" data-anchor="#tip-bed" style="--at:.68"><span>Bed by 9:30 PM</span></span>
+    <span class="rail-mark" data-anchor="#faq" style="--at:.82"><span>Night</span></span>
   </div>
 
   <header class="site-header wrap">

@@ -86,12 +86,11 @@ function render(win) {
   dateEl.textContent = `${formatDate(win.start, win.tzid)}, sunrise at ${formatTime(win.sunrise, win.tzid)}`;
   dateEl.hidden = false;
   showStatus("");
-  // Label the night rail with this location's times.
-  const labels = { start: win.start, end: win.end, sunrise: win.sunrise };
-  for (const [name, date] of Object.entries(labels)) {
-    const el = document.querySelector(`[data-rail="${name}"]`);
-    if (el) el.textContent = name === "sunrise" ? `Sunrise ${formatTime(date, win.tzid)}` : formatTime(date, win.tzid);
-  }
+  // Label the day rail with this location's times.
+  const railWindow = document.querySelector('[data-rail="window"]');
+  const railSunrise = document.querySelector('[data-rail="sunrise"]');
+  if (railWindow) railWindow.textContent = `${formatTime(win.start, win.tzid)} – ${formatTime(win.end, win.tzid)}`;
+  if (railSunrise) railSunrise.textContent = formatTime(win.sunrise, win.tzid);
   document.dispatchEvent(new CustomEvent("muhurta:rendered"));
 }
 

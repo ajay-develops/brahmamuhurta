@@ -8,13 +8,43 @@ gsap.registerPlugin(ScrollTrigger);
 
 const BREATH = 4; // seconds in, seconds out, like slow pranayama
 
-// Night to sunrise: the sky colours follow scroll position.
-function sky(isPhone) {
-  const root = document.documentElement;
-  root.classList.add("has-sky");
-  const rail = document.querySelector(".night-rail");
+// The sky follows the day as the page tells it: first light at Brahma Muhurta, a rust sunrise beside
+// "When is it", plum dusk at the evening habits, night at the FAQ. Stops are pinned to where those
+// sections sit in the page, and the rail marks are placed at the same points, so sky, sun and content agree.
+// Colours stay deep enough that light text keeps at least 4.5:1 over the horizon glow.
+const STOPS = {
+  start: { "--sky-top": "#1e1b2e", "--sky-low": "#3d2b50", "--sky-glow": 0.35 }, // same as the CSS defaults
+  "#when": { "--sky-top": "#3a2a4a", "--sky-low": "#6a3328", "--sky-glow": 0.45 },
+  "#tip-dinner": { "--sky-top": "#2e2140", "--sky-low": "#4a2a3a", "--sky-glow": 0.12 },
+  "#faq": { "--sky-top": "#16141f", "--sky-low": "#1e1b2e", "--sky-glow": 0 },
+};
 
-  const tl = gsap.timeline({
+// Scroll progress (0 to 1) at which an element reaches the upper third of the screen.
+function progressAt(selector) {
+  const el = document.querySelector(selector);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (!el || max <= 0) return 0;
+  const y = el.getBoundingClientRect().top + scrollY - innerHeight * 0.35;
+  return gsap.utils.clamp(0, 1, y / max);
+}
+
+let skyTimeline;
+function sky() {
+  const root = document.documentElement;
+  const rail = document.querySelector(".day-rail");
+  const isPhone = matchMedia("(max-width: 767px)").matches;
+  root.classList.add("has-sky");
+
+  for (const mark of document.querySelectorAll(".rail-mark[data-anchor]")) {
+    mark.style.setProperty("--at", progressAt(mark.dataset.anchor).toFixed(4));
+  }
+
+  if (skyTimeline) {
+    skyTimeline.scrollTrigger?.kill();
+    skyTimeline.kill();
+  }
+  gsap.set(root, STOPS.start);
+  skyTimeline = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
       trigger: root,
@@ -24,10 +54,13 @@ function sky(isPhone) {
       onUpdate: (self) => rail && rail.style.setProperty("--p", self.progress.toFixed(4)),
     },
   });
-  // Stops: night, plum, rust, first light. Kept deep so light text stays readable.
-  tl.to(root, { "--sky-top": "#251f38", "--sky-low": "#3d2b50", "--sky-glow": 0.1, duration: 1 })
-    .to(root, { "--sky-top": "#2e2140", "--sky-low": "#5a3038", "--sky-glow": 0.45, duration: 1 })
-    .to(root, { "--sky-top": "#3a2440", "--sky-low": "#7a3a2a", "--sky-glow": 1, duration: 1 });
+  let at = 0;
+  for (const selector of ["#when", "#tip-dinner", "#faq"]) {
+    const next = Math.max(progressAt(selector), at + 0.001);
+    skyTimeline.to(root, { ...STOPS[selector], duration: next - at });
+    at = next;
+  }
+  if (at < 1) skyTimeline.to({}, { duration: 1 - at }); // hold night to the end of the page
 }
 
 // The figure breathes, and on first load the chakra points light from base to crown.
@@ -111,10 +144,16 @@ function faq() {
 export function init() {
   const mm = gsap.matchMedia();
   mm.add({ isPhone: "(max-width: 767px)", isLarger: "(min-width: 768px)" }, (ctx) => {
-    const { isPhone } = ctx.conditions;
-    sky(isPhone);
-    hero(isPhone);
+    hero(ctx.conditions.isPhone);
   });
+  sky();
+  // Section positions move when the layout does: on resize, and when the calculated time replaces the rule.
+  let resizeTimer;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(sky, 250);
+  });
+  document.addEventListener("muhurta:rendered", () => requestAnimationFrame(sky));
   result(window.matchMedia("(max-width: 767px)").matches);
   faq();
 }
